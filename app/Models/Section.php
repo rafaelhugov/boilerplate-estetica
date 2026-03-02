@@ -10,5 +10,6 @@ class Section extends Model
 
     protected $casts = [
         'buttons' => 'json',
+        'custom_texts' => 'json',
     ];
 }

@@ -116,10 +116,10 @@
             
             <div class="relative z-20 container mx-auto px-6 text-center animate-fade-in">
                 <h1 class="text-5xl md:text-8xl font-extrabold text-white mb-8 tracking-tighter leading-none drop-shadow-2xl">
-                    {{ $hero->title ?? 'Transforme sua Presença Digital' }}
+                    {{ data_get($hero->custom_texts, 'title') ?? $hero->title ?? 'Transforme sua Presença Digital' }}
                 </h1>
                 <p class="text-xl md:text-2xl text-gray-200 mb-12 max-w-2xl mx-auto font-light leading-relaxed">
-                    {{ $hero->subtitle ?? 'Landing pages estratégicas e rápidas.' }}
+                    {{ data_get($hero->custom_texts, 'subtitle') ?? $hero->subtitle ?? 'Landing pages estratégicas e rápidas.' }}
                 </p>
                 <div class="flex flex-wrap justify-center gap-6">
                     @foreach($buttons as $btn)
@@ -134,32 +134,47 @@
 
         {{-- HERO 02: Split Layout --}}
         @elseif($style === 'hero_02')
-        <section id="hero" class="relative min-h-[90vh] bg-white flex items-center overflow-hidden">
-            <div class="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 py-20 items-center">
-                <div class="animate-fade-in-up">
-                    <h1 class="text-5xl md:text-7xl font-bold text-gray-900 mb-8 leading-tight">
-                        {{ $hero->title ?? 'Landing Pages que Convertem' }}
+        <section id="hero" class="relative min-h-[90vh] bg-[#F2F3F5] flex items-center overflow-hidden py-24">
+            <div class="container mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+                
+                {{-- Coluna 1: Conteúdo --}}
+                <div class="animate-fade-in-up flex flex-col items-center text-center lg:items-start lg:text-left order-2 lg:order-1 mt-10 lg:mt-0">
+                    @if(data_get($hero->custom_texts, 'badge'))
+                        <span class="text-[#C6A46C] font-semibold text-sm tracking-widest uppercase mb-4 md:mb-6 block">
+                            {{ data_get($hero->custom_texts, 'badge') }}
+                        </span>
+                    @endif
+                    <h1 class="text-4xl lg:text-5xl xl:text-[54px] font-bold text-[#0F1C2E] mb-4 md:mb-6 leading-[1.15] max-w-[600px]">
+                        {{ data_get($hero->custom_texts, 'title') ?? $hero->title ?? 'Beleza e Cuidado com Excelência Profissional' }}
                     </h1>
-                    <p class="text-xl text-gray-600 mb-12 max-w-xl">
-                        {{ $hero->subtitle ?? 'Foco em performance e acessibilidade.' }}
+                    <p class="text-lg lg:text-xl text-[#5F6B7A] mb-8 lg:mb-10 max-w-xl leading-relaxed lg:line-clamp-2">
+                        {{ data_get($hero->custom_texts, 'subtitle') ?? $hero->subtitle ?? 'Tratamentos estéticos avançados realizados por profissionais especializados, focados em resultados naturais e duradouros.' }}
                     </p>
-                    <div class="flex flex-wrap gap-4">
-                        @foreach($buttons as $btn)
-                            <a href="{{ $btn['url'] }}" target="{{ $btn['target'] ?? '_self' }}"
-                               class="{{ $btn['style'] === 'primary' ? 'btn-primary' : 'border-2 border-gray-900 text-gray-900 !bg-transparent hover:bg-gray-900 hover:text-white' }} px-8 py-4 rounded-full text-lg font-bold shadow-lg transition transform hover:-translate-y-1">
-                                {{ $btn['label'] }}
-                            </a>
+                    
+                    <div class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
+                        @foreach($buttons as $index => $btn)
+                            @if($index === 0)
+                                <a href="{{ $btn['url'] }}" target="{{ $btn['target'] ?? '_self' }}"
+                                   class="bg-[#C6A46C] text-white px-8 py-4 rounded font-medium shadow-sm hover:bg-[#b0925e] transition text-center min-h-[44px] flex items-center justify-center w-full sm:w-auto focus:ring-4 focus:ring-[#C6A46C]/30 outline-none">
+                                    {{ $btn['label'] ?? 'Agendar Atendimento' }}
+                                </a>
+                            @else
+                                <a href="{{ $btn['url'] }}" target="{{ $btn['target'] ?? '_self' }}"
+                                   class="bg-transparent border border-[#0F1C2E] text-[#0F1C2E] px-8 py-4 rounded font-medium hover:bg-[#0F1C2E] hover:text-white transition text-center min-h-[44px] flex items-center justify-center w-full sm:w-auto focus:ring-4 focus:ring-[#0F1C2E]/20 outline-none">
+                                    {{ $btn['label'] ?? 'Conhecer Serviços' }}
+                                </a>
+                            @endif
                         @endforeach
                     </div>
                 </div>
-                <div class="relative lg:block">
+
+                {{-- Coluna 2: Imagem --}}
+                <div class="relative order-1 lg:order-2 flex justify-center w-full">
                     @if($bgPath)
-                        <img src="{{ $bgPath }}" class="w-full h-auto rounded-3xl shadow-2xl transform lg:rotate-2 hover:rotate-0 transition duration-500" alt="Hero">
-                    @endif
-                    @if($overlay)
-                        <img src="{{ $overlay }}" class="absolute -bottom-10 -left-10 w-48 h-auto drop-shadow-2xl animate-float lg:block hidden">
+                        <img src="{{ $bgPath }}" class="w-full max-w-[500px] lg:max-w-none h-auto object-cover rounded-2xl shadow-xl lg:aspect-[4/5] hover:shadow-2xl transition-shadow duration-500" alt="Estúdio de Beleza">
                     @endif
                 </div>
+                
             </div>
         </section>
 
@@ -168,10 +183,10 @@
         <section id="hero" class="min-h-[80vh] flex flex-col items-center justify-center bg-gray-50 text-center px-6">
             <div class="max-w-4xl mx-auto space-y-10 animate-fade-in">
                 <h1 class="text-6xl md:text-8xl font-black text-gray-900 tracking-tight">
-                    {{ $hero->title ?? 'Menos Ruído. Mais Conversão.' }}
+                    {{ data_get($hero->custom_texts, 'title') ?? $hero->title ?? 'Menos Ruído. Mais Conversão.' }}
                 </h1>
                 <p class="text-2xl text-gray-500 font-light max-w-2xl mx-auto">
-                    {{ $hero->subtitle ?? 'Estética refinada e foco total em resultado.' }}
+                    {{ data_get($hero->custom_texts, 'subtitle') ?? $hero->subtitle ?? 'Estética refinada e foco total em resultado.' }}
                 </p>
                 <div class="pt-6">
                     @foreach($buttons as $btn)
@@ -186,63 +201,293 @@
 
         {{-- HERO 04: Editorial Bottom Left --}}
         @elseif($style === 'hero_04')
-        <section id="hero" class="relative min-h-screen flex items-end justify-start overflow-hidden bg-black p-10 lg:p-20">
+        <section id="hero" class="relative min-h-[90vh] lg:min-h-screen flex items-end justify-start overflow-hidden bg-gray-900 px-6 py-16 md:p-16 lg:p-24">
             @if($bgPath)
-                <img src="{{ $bgPath }}" class="absolute inset-0 w-full h-full object-cover opacity-70" alt="Hero">
+                <img src="{{ $bgPath }}" class="absolute inset-0 w-full h-full object-cover opacity-60" alt="Hero">
             @endif
-            <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/80 to-transparent z-10"></div>
+            <!-- Overlay leve para contraste -->
+            <div class="absolute inset-0 bg-black/30 z-0"></div>
+            <div class="absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-gray-900/90 via-gray-900/40 to-transparent z-10"></div>
             
-            <div class="relative z-20 max-w-3xl animate-fade-in-up">
-                <h1 class="text-5xl md:text-7xl font-light text-white mb-8 leading-tight italic">
-                    {{ $hero->title ?? 'Cada Detalhe Comunica Valor' }}
+            <div class="relative z-20 max-w-4xl animate-fade-in-up text-left w-full">
+                <h1 class="text-4xl md:text-6xl lg:text-7xl font-serif text-white mb-6 leading-tight tracking-tight">
+                    {{ data_get($hero->custom_texts, 'title') ?? $hero->title ?? 'Cada Detalhe Comunica Valor' }}
                 </h1>
-                <p class="text-xl md:text-2xl text-gray-300 mb-10 font-light max-w-xl">
-                    {{ $hero->subtitle ?? 'Construímos experiências digitais que transmitem credibilidade.' }}
+                <p class="text-lg md:text-xl lg:text-2xl text-gray-200 mb-10 font-light max-w-2xl leading-relaxed">
+                    {{ data_get($hero->custom_texts, 'subtitle') ?? $hero->subtitle ?? 'Construímos experiências digitais que transmitem credibilidade desde o primeiro segundo.' }}
                 </p>
-                <div>
-                    @foreach($buttons as $btn)
-                        <a href="{{ $btn['url'] }}" target="{{ $btn['target'] ?? '_self' }}"
-                           class="border-b-2 border-white text-white text-2xl font-bold py-2 hover:border-primary transition">
-                            {{ $btn['label'] }} →
-                        </a>
+                <div class="flex flex-wrap items-center gap-6">
+                    @foreach($buttons as $index => $btn)
+                        @if($index === 0)
+                            <a href="{{ $btn['url'] }}" target="{{ $btn['target'] ?? '_self' }}"
+                               @class([
+                                   'inline-flex items-center justify-center px-8 py-4 text-sm md:text-base font-medium transition-all duration-300 uppercase tracking-widest',
+                                   'bg-white text-gray-900 hover:bg-gray-200'
+                               ])>
+                                {{ $btn['label'] ?? 'Conhecer Metodologia' }}
+                            </a>
+                        @else
+                            <a href="{{ $btn['url'] }}" target="{{ $btn['target'] ?? '_self' }}"
+                               @class([
+                                   'inline-flex items-center justify-center px-8 py-4 text-sm md:text-base font-medium transition-all duration-300 uppercase tracking-widest',
+                                   'text-white border border-white/30 hover:bg-white/10 hover:border-white'
+                               ])>
+                                {{ $btn['label'] }}
+                            </a>
+                        @endif
                     @endforeach
                 </div>
             </div>
         </section>
 
-        {{-- HERO 05: Moderno com Ícones --}}
-        @elseif($style === 'hero_05')
-        <section id="hero" class="relative min-h-[95vh] flex items-center justify-center bg-gray-900 overflow-hidden">
-            <div class="absolute top-0 right-0 w-96 h-96 bg-primary/20 blur-[120px] rounded-full -mr-48 -mt-48"></div>
-            <div class="absolute bottom-0 left-0 w-96 h-96 bg-primary/20 blur-[120px] rounded-full -ml-48 -mb-48"></div>
-            
-            <div class="container mx-auto px-6 text-center z-10 animate-fade-in">
-                <span class="inline-block px-4 py-1.5 mb-6 text-xs font-bold tracking-widest text-primary uppercase bg-primary/10 rounded-full">
-                    Sua Melhor Escolha
-                </span>
-                <h1 class="text-5xl md:text-8xl font-black text-white mb-8 tracking-tighter leading-none">
-                    {{ $hero->title ?? 'Pronto para o Próximo Nível?' }}
-                </h1>
-                <p class="text-xl md:text-2xl text-gray-400 mb-12 max-w-3xl mx-auto">
-                    {{ $hero->subtitle ?? 'Desenvolvedores com foco em experiência.' }}
-                </p>
-                <div class="flex flex-wrap justify-center gap-6">
-                    @foreach($buttons as $btn)
-                        <a href="{{ $btn['url'] }}" target="{{ $btn['target'] ?? '_self' }}"
-                           class="{{ $btn['style'] === 'primary' ? 'bg-white text-gray-900' : 'border border-gray-700 text-white !bg-transparent hover:bg-gray-800' }} px-8 py-4 rounded-2xl text-lg font-bold shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex items-center gap-3">
-                            @if($btn['icon'])
-                                <span class="text-2xl">{{ $btn['icon'] }}</span>
-                            @endif
-                            <span>{{ $btn['label'] }}</span>
-                        </a>
-                    @endforeach
+        {{-- HERO 06: Split Editorial Assimétrico --}}
+        @elseif($style === 'hero_06')
+        <section id="hero" class="relative min-h-screen bg-white flex items-center overflow-hidden py-24 lg:py-0">
+            <div class="container mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-8 items-center">
+                
+                {{-- Coluna 1: Conteúdo Principal (Esquerda - 5 colunas no desktop) --}}
+                <div class="col-span-1 lg:col-span-5 flex flex-col items-center text-center lg:items-start lg:text-left animate-fade-in-up z-20">
+                    <h1 class="text-5xl lg:text-6xl xl:text-7xl font-serif text-gray-900 mb-6 lg:mb-8 leading-[1.1] tracking-tight max-w-[600px]">
+                        {{ data_get($hero->custom_texts, 'title') ?? 'Sua Marca Merece Mais.' }}
+                    </h1>
+                    <p class="text-lg lg:text-xl text-gray-600 mb-10 max-w-lg leading-relaxed font-light">
+                        {{ data_get($hero->custom_texts, 'subtitle') ?? 'Posicionamento premium que comunica valor e atrai clientes de alto ticket para o seu negócio.' }}
+                    </p>
+                    
+                    <div class="w-full sm:w-auto">
+                        @if(!empty($buttons) && isset($buttons[0]))
+                            @php $btn = $buttons[0]; @endphp
+                            <a href="{{ $btn['url'] }}" target="{{ $btn['target'] ?? '_self' }}"
+                               @class([
+                                   'inline-flex items-center justify-center px-10 py-5 rounded-2xl md:rounded-full text-base lg:text-lg font-medium shadow-lg transition-all duration-300 transform hover:-translate-y-1 w-full sm:w-auto',
+                                   'bg-gray-900 text-white hover:bg-gray-800 hover:shadow-xl' => $btn['style'] === 'primary' || empty($btn['style']),
+                                   'bg-transparent border-2 border-gray-900 text-gray-900 hover:bg-gray-50' => $btn['style'] === 'outline'
+                               ])>
+                                {{ $btn['label'] }}
+                            </a>
+                        @endif
+                    </div>
                 </div>
+
+                {{-- Coluna 2: Imagem Destaque (Direita - 7 colunas no desktop) --}}
+                <div class="col-span-1 lg:col-span-7 relative flex justify-center lg:justify-end items-center z-10 lg:pl-10">
+                    {{-- Forma orgânica decorativa atrás da imagem --}}
+                    <div class="absolute w-[120%] h-[120%] bg-gray-100 rounded-full lg:rounded-[40%] -z-10 blur-3xl opacity-70 transform translate-x-10 translate-y-10"></div>
+                    
+                    @if($bgPath)
+                        <img src="{{ $bgPath }}" 
+                             alt="Destaque Editorial" 
+                             class="w-full max-w-[600px] xl:max-w-[700px] h-auto object-cover rounded-3xl lg:rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.1)] lg:translate-x-10 transform transition-transform duration-700 hover:scale-[1.02]">
+                    @else
+                        {{-- Placeholder visual caso não haja imagem --}}
+                        <div class="w-full max-w-[600px] aspect-[4/3] rounded-3xl lg:rounded-[2.5rem] bg-gray-100 border border-gray-200 shadow-[0_20px_50px_rgba(0,0,0,0.1)] flex items-center justify-center">
+                            <span class="text-gray-400 font-medium">Insira uma imagem de destaque</span>
+                        </div>
+                    @endif
+                </div>
+
             </div>
-            @if($bgPath)
-                <div class="absolute inset-0 z-0 opacity-10">
-                    <img src="{{ $bgPath }}" class="w-full h-full object-cover">
+        </section>
+        {{-- HERO 07: Split Dark Premium --}}
+        @elseif($style === 'hero_07')
+        <section id="hero" class="relative min-h-screen bg-[#0A0D14] flex items-center overflow-hidden py-24 lg:py-0">
+            <div class="container mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-20 items-center">
+                
+                {{-- Coluna 1: Conteúdo Principal --}}
+                <div class="flex flex-col items-center text-center lg:items-start lg:text-left animate-fade-in-up z-20 order-2 lg:order-1 mt-8 lg:mt-0">
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl xl:text-[68px] font-bold text-white mb-6 lg:mb-8 leading-[1.1] tracking-tight max-w-[520px]">
+                        {{ data_get($hero->custom_texts, 'title') ?? 'Excelência em Cada Detalhe' }}
+                    </h1>
+                    <p class="text-lg lg:text-xl text-gray-400 mb-10 max-w-lg leading-relaxed font-light opacity-90">
+                        {{ data_get($hero->custom_texts, 'subtitle') ?? 'Elevamos o padrão do seu negócio digital com design premium e foco absuluto em resultados reais.' }}
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row items-center gap-5 w-full sm:w-auto">
+                        @foreach($buttons as $index => $btn)
+                            @if($index === 0)
+                                {{-- Botão Primário --}}
+                                <a href="{{ $btn['url'] }}" target="{{ $btn['target'] ?? '_self' }}"
+                                   class="bg-white text-[#0A0D14] px-10 py-4 lg:py-5 rounded-full text-base lg:text-lg font-semibold shadow-lg hover:shadow-white/20 hover:-translate-y-1 transition-all duration-300 w-full sm:w-auto text-center flex items-center justify-center">
+                                    {{ $btn['label'] }}
+                                </a>
+                            @else
+                                {{-- Botão Secundário --}}
+                                <a href="{{ $btn['url'] }}" target="{{ $btn['target'] ?? '_self' }}"
+                                   class="bg-transparent border border-gray-600 text-white px-10 py-4 lg:py-5 rounded-full text-base lg:text-lg font-medium hover:bg-white/5 hover:border-gray-400 transition-all duration-300 w-full sm:w-auto text-center flex items-center justify-center">
+                                    {{ $btn['label'] }}
+                                </a>
+                            @endif
+                        @endforeach
+                    </div>
+
+                    {{-- CTA Secundário Circular (Scroll) --}}
+                    <div class="mt-16 hidden lg:flex items-center gap-4 text-gray-500 hover:text-white transition-colors cursor-pointer" onclick="document.getElementById('about')?.scrollIntoView({behavior: 'smooth'})">
+                        <div class="w-12 h-12 rounded-full border border-gray-700 flex items-center justify-center animate-bounce">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                        </div>
+                        <span class="text-sm font-medium uppercase tracking-widest">Saiba Mais</span>
+                    </div>
                 </div>
-            @endif
+
+                {{-- Coluna 2: Imagem Destaque --}}
+                <div class="relative flex justify-center items-center z-10 order-1 lg:order-2">
+                    {{-- Glow sutil atrás da imagem --}}
+                    <div class="absolute w-[80%] h-[80%] bg-white/5 rounded-full blur-[100px] -z-10"></div>
+                    
+                    @if($bgPath)
+                        <img src="{{ $bgPath }}" 
+                             alt="Premium Destaque" 
+                             class="w-full max-w-[500px] lg:max-w-[600px] h-auto object-cover rounded-3xl shadow-[0_30px_60px_rgba(0,0,0,0.5)] border border-white/10">
+                    @else
+                        {{-- Placeholder visual --}}
+                        <div class="w-full max-w-[500px] aspect-[4/5] rounded-3xl bg-gray-800/50 border border-gray-700 shadow-2xl flex items-center justify-center backdrop-blur-sm">
+                            <span class="text-gray-500 font-medium">Imagem Principal</span>
+                        </div>
+                    @endif
+                </div>
+
+            </div>
+        </section>
+        {{-- HERO 08: Split Circular Clean --}}
+        @elseif($style === 'hero_08')
+        <section id="hero" class="relative min-h-[90vh] lg:min-h-screen bg-[#FDFDFD] flex items-center overflow-hidden py-24 lg:py-0">
+            {{-- Padrão geométrico sutil de fundo --}}
+            <div class="absolute inset-0 z-0" style="background-image: radial-gradient(#E5E7EB 1px, transparent 1px); background-size: 32px 32px; opacity: 0.5;"></div>
+            
+            <div class="container mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center relative z-10">
+                
+                {{-- Coluna 1: Conteúdo Principal --}}
+                <div class="flex flex-col items-center text-center lg:items-start lg:text-left animate-fade-in-up order-2 lg:order-1 mt-10 lg:mt-0">
+                    @if(data_get($hero->custom_texts, 'badge'))
+                        <span class="text-sm tracking-[0.2em] font-light text-gray-500 uppercase mb-4 md:mb-6 block">
+                            {{ data_get($hero->custom_texts, 'badge') }}
+                        </span>
+                    @endif
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl xl:text-[64px] font-serif text-gray-900 mb-6 lg:mb-8 leading-[1.1] tracking-tight max-w-[600px]">
+                        {{ data_get($hero->custom_texts, 'title') ?? 'Sua Marca, Elevada à Potência Máxima.' }}
+                    </h1>
+                    <p class="text-lg lg:text-xl text-gray-600 mb-10 max-w-lg leading-relaxed font-light">
+                        {{ data_get($hero->custom_texts, 'subtitle') ?? 'Refinamento estético e cuidado com os detalhes que o seu projeto exige.' }}
+                    </p>
+                    
+                    <div class="w-full sm:w-auto">
+                        @foreach($buttons as $index => $btn)
+                            @if($index === 0)
+                                <a href="{{ $btn['url'] }}" target="{{ $btn['target'] ?? '_self' }}"
+                                   class="bg-gray-900 text-white px-10 py-4 lg:py-5 rounded-xl lg:rounded-2xl text-base lg:text-lg font-medium shadow-xl hover:shadow-2xl hover:bg-black hover:-translate-y-1 transition-all duration-300 w-full sm:w-auto text-center flex items-center justify-center gap-2">
+                                    {{ $btn['label'] }}
+                                </a>
+                            @endif
+                        @endforeach
+                    </div>
+                </div>
+
+                {{-- Coluna 2: Imagem Circular + Miniatura --}}
+                <div class="relative flex justify-center items-center order-1 lg:order-2">
+                    {{-- Círculo de fundo decorativo --}}
+                    <div class="absolute w-[110%] aspect-square bg-gray-100 rounded-full -z-10 translate-x-4 -translate-y-4"></div>
+                    
+                    @if($bgPath)
+                        <img src="{{ $bgPath }}" 
+                             alt="Imagem Principal" 
+                             class="w-[85%] max-w-[500px] aspect-square object-cover rounded-full shadow-2xl border-8 border-white">
+                    @else
+                        {{-- Placeholder circular --}}
+                        <div class="w-[85%] max-w-[500px] aspect-square rounded-full bg-gray-200 border-8 border-white shadow-2xl flex items-center justify-center">
+                            <span class="text-gray-400 font-medium text-center px-4">Imagem Principal<br>(Circular)</span>
+                        </div>
+                    @endif
+
+                    {{-- Miniaturas Sobrepostas --}}
+                    @php
+                        $hero08Images = data_get($hero->custom_texts, 'hero_08_images', []);
+                        if (is_string($hero08Images)) {
+                            $hero08Images = json_decode($hero08Images, true) ?? [];
+                        }
+                    @endphp
+
+                    @if(!empty($hero08Images))
+                        @foreach($hero08Images as $index => $imgPath)
+                            @php
+                                $positionClasses = match($index) {
+                                    0 => 'absolute -bottom-4 -left-4 lg:-bottom-8 lg:-left-12 w-32 h-32 lg:w-52 lg:h-52 z-20',
+                                    1 => 'absolute top-0 -right-4 lg:top-10 lg:-right-10 w-24 h-24 lg:w-40 lg:h-40 delay-100 z-10',
+                                    2 => 'absolute -bottom-10 right-10 lg:-bottom-12 lg:right-16 w-28 h-28 lg:w-44 lg:h-44 delay-200 z-10',
+                                    default => 'hidden',
+                                };
+                            @endphp
+                            <div class="{{ $positionClasses }} rounded-full border-4 lg:border-[6px] border-white shadow-xl overflow-hidden animate-float">
+                                <img src="{{ asset('storage/' . $imgPath) }}" alt="Miniatura {{ $index + 1 }}" class="w-full h-full object-cover">
+                            </div>
+                        @endforeach
+                    @endif
+                </div>
+
+            </div>
+        </section>
+        {{-- HERO 09: Split Overlay Trust --}}
+        @elseif($style === 'hero_09')
+        <section id="hero" class="relative min-h-[90vh] lg:min-h-screen bg-white flex items-center overflow-hidden pt-24 lg:pt-0">
+            <div class="w-full flex flex-col lg:flex-row items-stretch min-h-[90vh] lg:min-h-screen">
+                
+                {{-- Coluna 1: Conteúdo Principal (Esquerda) --}}
+                <div class="w-full lg:w-[45%] xl:w-[40%] flex items-center shrink-0 px-6 lg:px-12 xl:px-20 py-12 lg:py-24 relative z-20">
+                    <div class="w-full max-w-[600px] mx-auto lg:mx-0 animate-fade-in-up">
+                        
+                        {{-- Prova Social / Badge --}}
+                        @if(data_get($hero->custom_texts, 'badge'))
+                            <div class="flex items-center gap-2 mb-6">
+                                <div class="flex text-yellow-500 text-xl">
+                                    ★★★★★
+                                </div>
+                                <span class="text-sm font-semibold text-gray-800 tracking-wide">
+                                    {{ data_get($hero->custom_texts, 'badge') }}
+                                </span>
+                            </div>
+                        @endif
+
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-6 leading-[1.15] tracking-tight">
+                            {{ data_get($hero->custom_texts, 'title') ?? 'Sua Autoridade Digital Construída com Confiança.' }}
+                        </h1>
+                        <p class="text-lg lg:text-xl text-gray-600 mb-10 leading-relaxed font-light">
+                            {{ data_get($hero->custom_texts, 'subtitle') ?? 'Estratégias comprovadas para transformar visitantes em clientes reais.' }}
+                        </p>
+                        
+                        <div class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
+                            @foreach($buttons as $index => $btn)
+                                @if($index === 0)
+                                    <a href="{{ $btn['url'] }}" target="{{ $btn['target'] ?? '_self' }}"
+                                       class="bg-gray-900 text-white px-8 py-4 lg:py-5 rounded-xl text-base lg:text-lg font-medium shadow hover:bg-black transition-all duration-300 w-full sm:w-auto text-center">
+                                        {{ $btn['label'] }}
+                                    </a>
+                                @else
+                                    <a href="{{ $btn['url'] }}" target="{{ $btn['target'] ?? '_self' }}"
+                                       class="bg-transparent border-2 border-gray-200 text-gray-900 px-8 py-4 lg:py-5 rounded-xl text-base lg:text-lg font-medium hover:bg-gray-50 hover:border-gray-300 transition-all duration-300 w-full sm:w-auto text-center">
+                                        {{ $btn['label'] }}
+                                    </a>
+                                @endif
+                            @endforeach
+                        </div>
+                    </div>
+                </div>
+
+                {{-- Coluna 2: Imagem Destaque com Overlay (Direita) --}}
+                <div class="w-full lg:w-[55%] xl:w-[60%] relative min-h-[50vh] lg:min-h-screen flex mt-10 lg:mt-0">
+                    @if($bgPath)
+                        <img src="{{ $bgPath }}" 
+                             alt="Imagem Principal" 
+                             class="absolute inset-0 w-full h-full object-cover">
+                    @else
+                        <div class="absolute inset-0 bg-gray-100 flex items-center justify-center">
+                            <span class="text-gray-400 font-medium">Imagem Destaque</span>
+                        </div>
+                    @endif
+                    
+                    {{-- Gradiente suave nas bordas para fundir imagem com conteúdo (Overlay Trust) --}}
+                    <div class="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-white via-white/40 to-transparent opacity-100 pointer-events-none w-full h-[30%] lg:h-full lg:w-[40%] bottom-0 lg:left-0"></div>
+                </div>
+
+            </div>
         </section>
         @endif
         @endif

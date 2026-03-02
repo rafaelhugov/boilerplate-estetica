@@ -36,7 +36,8 @@ class SectionResource extends Resource
                             ->native(false)
                             ->helperText('Cada slug ativa uma seção específica da página inicial.'),
                         Forms\Components\TextInput::make('title')
-                            ->maxLength(255),
+                            ->maxLength(255)
+                            ->visible(fn(Get $get) => $get('slug') !== 'hero'),
                         Forms\Components\Select::make('title_tag')
                             ->label('Tamanho do Título')
                             ->options([
@@ -49,9 +50,11 @@ class SectionResource extends Resource
                             ])
                             ->default('h1')
                             ->native(false)
+                            ->visible(fn(Get $get) => $get('slug') !== 'hero')
                             ->helperText('Use H1 apenas uma vez por página (SEO).'),
                         Forms\Components\TextInput::make('subtitle')
-                            ->maxLength(255),
+                            ->maxLength(255)
+                            ->visible(fn(Get $get) => $get('slug') !== 'hero'),
                         Forms\Components\Select::make('subtitle_tag')
                             ->label('Tamanho do Subtítulo')
                             ->options([
@@ -63,7 +66,8 @@ class SectionResource extends Resource
                                 'h6' => 'H6 — Menor',
                             ])
                             ->default('p')
-                            ->native(false),
+                            ->native(false)
+                            ->visible(fn(Get $get) => $get('slug') !== 'hero'),
                         Forms\Components\RichEditor::make('body_text')
                             ->columnSpanFull()
                             ->visible(fn(Get $get) => $get('slug') !== 'hero'),
@@ -81,6 +85,10 @@ class SectionResource extends Resource
                                 'hero_03' => '✨ HERO 03 — Minimal Clean (Sem Imagem)',
                                 'hero_04' => '📖 HERO 04 — Editorial Bottom Left',
                                 'hero_05' => '🚀 HERO 05 — Moderno com Ícones',
+                                'hero_06' => '🎨 HERO 06 — Split Editorial Assimétrico',
+                                'hero_07' => '🌑 HERO 07 — Split Dark Premium',
+                                'hero_08' => '🫧 HERO 08 — Split Circular Clean',
+                                'hero_09' => '🤝 HERO 09 — Split Overlay Trust',
                             ])
                             ->default('hero_01')
                             ->native(false)
@@ -88,22 +96,47 @@ class SectionResource extends Resource
                             ->columnSpanFull()
                             ->helperText('Cada modelo tem uma estrutura fixa de alto impacto.'),
 
+                        Forms\Components\TextInput::make('custom_texts.badge')
+                            ->label('Badge / Destaque Acima do Título')
+                            ->maxLength(255)
+                            ->visible(fn(Get $get) => in_array($get('hero_style'), ['hero_02', 'hero_08', 'hero_09']))
+                            ->helperText('Opcional. Texto curto de destaque. Ex: "REALCE SUA BELEZA NATURAL"'),
+
+                        Forms\Components\TextInput::make('custom_texts.title')
+                            ->label('Título Principal do Hero')
+                            ->maxLength(255)
+                            ->visible(fn(Get $get) => in_array($get('hero_style'), ['hero_01', 'hero_02', 'hero_03', 'hero_04', 'hero_05', 'hero_06', 'hero_07', 'hero_08', 'hero_09']))
+                            ->helperText('O título que aparecerá em destaque no banner.'),
+
+                        Forms\Components\Textarea::make('custom_texts.subtitle')
+                            ->label('Subtítulo / Texto de Apoio')
+                            ->visible(fn(Get $get) => in_array($get('hero_style'), ['hero_01', 'hero_02', 'hero_03', 'hero_04', 'hero_05', 'hero_06', 'hero_07', 'hero_08', 'hero_09'])),
+
                         Forms\Components\Grid::make(2)
                             ->schema([
                                 Forms\Components\FileUpload::make('image_path')
                                     ->label('🖼️ Imagem de Fundo / Principal')
                                     ->image()
                                     ->directory('sections')
-                                    ->visible(fn(Get $get) => in_array($get('hero_style'), ['hero_01', 'hero_02', 'hero_04', 'hero_05']))
+                                    ->visible(fn(Get $get) => in_array($get('hero_style'), ['hero_01', 'hero_02', 'hero_04', 'hero_05', 'hero_06', 'hero_07', 'hero_08', 'hero_09']))
                                     ->imageResizeMode('cover')
-                                    ->helperText(fn(Get $get) => $get('hero_style') === 'hero_02' ? 'Aparece à direita.' : 'Fundo completo.'),
+                                    ->helperText(fn(Get $get) => in_array($get('hero_style'), ['hero_02', 'hero_06', 'hero_07', 'hero_08', 'hero_09']) ? 'Aparece à direita.' : 'Fundo completo.'),
 
                                 Forms\Components\FileUpload::make('overlay_image_path')
                                     ->label('🎞️ Imagem Ilustrativa Secundária (PNG)')
                                     ->image()
                                     ->directory('hero-overlays')
-                                    ->visible(fn(Get $get) => in_array($get('hero_style'), ['hero_02', 'hero_05']))
+                                    ->visible(fn(Get $get) => in_array($get('hero_style'), ['hero_05']))
                                     ->helperText('Dica: Use PNG com fundo transparente.'),
+
+                                Forms\Components\FileUpload::make('custom_texts.hero_08_images')
+                                    ->label('🫧 Miniaturas Opcionais (2 a 3 Fotos)')
+                                    ->image()
+                                    ->multiple()
+                                    ->maxFiles(3)
+                                    ->directory('hero-overlays')
+                                    ->visible(fn(Get $get) => in_array($get('hero_style'), ['hero_08']))
+                                    ->helperText('Faça upload de até 3 miniaturas quadradas. Elas aparecerão como círculos flutuantes sobre a imagem principal.'),
                             ]),
 
                         Forms\Components\Repeater::make('buttons')
